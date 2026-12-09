@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kodroix | Minecraft Sunucusu</title>
+  <title>Kodroix SMP | Hayatta Kalma Sunucusu (1.21+)</title>
   <style>
     /* Genel Sıfırlama ve Temel Değişkenler */
     :root {
@@ -23,6 +23,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -130,7 +134,7 @@
 
     .hero p {
       color: var(--text-secondary);
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 2rem;
       font-size: 1.05rem;
     }
@@ -225,20 +229,33 @@
       margin-bottom: 0.35rem;
     }
 
-    .footer-section a {
-      color: var(--link-color);
-      text-decoration: none;
-      font-weight: 500;
+    .footer-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      padding-top: 0.5rem;
     }
 
-    .footer-section a:hover {
+    .legal-btn {
+      background: none;
+      border: none;
+      color: var(--link-color);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .legal-btn:hover {
       text-decoration: underline;
     }
 
     .footer-bottom {
       border-top: 1px solid var(--border-color);
       padding-top: 1.25rem;
-      margin-top: 0.5rem;
+      margin-top: 0.25rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -246,6 +263,133 @@
       gap: 0.75rem;
       font-size: 0.8rem;
       color: var(--text-muted);
+    }
+
+    /* Yasal Metin Modal (Açılır Pencere) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .modal-body h4 {
+      color: var(--text-primary);
+      margin: 1rem 0 0.35rem;
+      font-size: 0.98rem;
+    }
+
+    .modal-body h4:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body ul {
+      padding-left: 1.25rem;
+      margin: 0.4rem 0;
+    }
+
+    .modal-body li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Çerez Bilgilendirme Çubuğu */
+    .cookie-banner {
+      display: none;
+      position: fixed;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      max-width: 1020px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      z-index: 90;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .cookie-banner.show {
+      display: flex;
+    }
+
+    .cookie-banner p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .cookie-accept {
+      background-color: var(--accent);
+      color: #042f2e;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cookie-accept:hover {
+      background-color: var(--accent-hover);
+      color: #fff;
     }
 
     @media (max-width: 600px) {
@@ -264,6 +408,11 @@
         flex-direction: column;
         text-align: center;
       }
+      .cookie-banner {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -274,10 +423,10 @@
     <div class="nav-container">
       <a href="#" class="brand">
         <span class="brand-dot"></span>
-        KODROIX
+        KODROIX SMP
       </a>
       <nav class="nav-links">
-        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#hakkimizda">Özellikler</a>
         <a href="#kurallar">Kurallar</a>
         <a href="#yasal">Yasal Bilgi</a>
       </nav>
@@ -287,10 +436,10 @@
   <!-- Ana İçerik -->
   <main>
     <section class="hero">
-      <span class="version-badge">Java Edition &bull; 1.20.4 - 1.21+</span>
-      <h1>Kodroix Dünyasına Katıl</h1>
+      <span class="version-badge">Java 1.21+ Aktif &bull; Bedrock Yakında (19132)</span>
+      <h1>Kodroix SMP Oyun Vakti</h1>
       <p>
-        Arkadaşlarınla birlikte keyifli vakit geçirebileceğin, adil ve lagsız bir hayatta kalma deneyimi seni bekliyor.
+        Kendi kasabanı kur, arkadaşlarınla dünyayı keşfet ve komut karmaşası olmadan, adil ve samimi bir Vanilla SMP deneyimi yaşa!
       </p>
 
       <div class="ip-box">
@@ -301,23 +450,23 @@
 
     <section class="grid" id="hakkimizda">
       <div class="card">
-        <h3>Bilgilendirme Amaçlı</h3>
+        <h3>Saf Vanilla Ruhu</h3>
         <p>
-          Bu platform yalnızca sunucu bağlantısı, duyurular ve topluluk kuralları hakkında bilgi vermek amacıyla hazırlanmıştır.
+          Kafa karıştıran komutlar veya ekstra menüler yok; orijinal hayatta kalma hissini doğrudan yaşa.
         </p>
       </div>
 
       <div class="card" id="kurallar">
-        <h3>Saygılı Topluluk</h3>
+        <h3>Adil & Saygılı Topluluk</h3>
         <p>
-          Hile kullanımı, diğer oyuncuların emeğine zarar verme ve saygısız davranışlar sunucu kuralları gereği yasaktır.
+          Herkes oyuna aynı şartlarda başlar. Hile kullanımı, diğer oyuncuların emeğine zarar verme ve saygısız davranışlar yasaktır.
         </p>
       </div>
 
       <div class="card">
-        <h3>Kesintisiz Altyapı</h3>
+        <h3>Düşük Ping & Akıcı Oyun</h3>
         <p>
-          Yüksek performanslı sunucu donanımı ve DDoS koruması ile günün her saatinde kesintisiz oyun deneyimi sunar.
+          Optimize edilmiş sunucu altyapısı ve özel tünel bağlantısı sayesinde gecikmesiz, kesintisiz oyun deneyimi sunar.
         </p>
       </div>
     </section>
@@ -329,25 +478,91 @@
       <div class="footer-section">
         <h4>Yasal Uyarı (Disclaimer)</h4>
         <p>
-          <strong>Kodroix</strong> resmi bir Minecraft ürünü veya hizmeti değildir. Mojang Studios veya Microsoft Corporation tarafından onaylanmamıştır, desteklenmemektedir ve bu kuruluşlarla herhangi bir bağlantısı bulunmamaktadır. "Minecraft", Mojang Synergies AB'nin tescilli ticari markasıdır.
+          <strong>Kodroix SMP</strong> resmi bir Minecraft ürünü veya hizmeti değildir. Mojang AB veya Microsoft Corporation tarafından onaylanmamıştır, desteklenmemektedir ve bu kuruluşlarla herhangi bir bağlantısı bulunmamaktadır. "Minecraft", Mojang Synergies AB'nin tescilli ticari markasıdır.
         </p>
       </div>
 
       <div class="footer-section">
-        <h4>Gizlilik ve Çerez Bildirimi</h4>
+        <h4>Gizlilik, KVKK ve Çerez Bildirimi</h4>
         <p>
-          Bu web sitesi yalnızca bilgilendirme amacıyla hazırlanmış olup herhangi bir üyelik kaydı veya ticari satış işlemi gerçekleştirmemektedir. Sitemizi ziyaret ettiğinizde, site güvenliğini sağlamak ve kullanıcı deneyimini iyileştirmek amacıyla sunucu günlükleri (IP adresi gibi) ve zorunlu çerezler standart internet protokolleri gereği otomatik olarak işlenebilir.
+          Bu web sitesi yalnızca bilgilendirme amacıyla hazırlanmış olup herhangi bir üyelik kaydı veya ticari satış işlemi gerçekleştirmemektedir. Sitemizi ziyaret ettiğinizde veya oyun sunucusuna bağlandığınızda, güvenliği sağlamak amacıyla sunucu günlükleri (IP adresi, oyuncu UUID) ve zorunlu teknik çerezler 6698 sayılı KVKK ve 5651 sayılı Kanun kapsamında otomatik olarak işlenebilir.
         </p>
+        <div class="footer-links-row">
+          <button class="legal-btn" onclick="openModal('kvkk-modal')">KVKK & Gizlilik Metni</button>
+          <span>&bull;</span>
+          <button class="legal-btn" onclick="openModal('rules-modal')">Kullanım Koşulları & Kurallar</button>
+        </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Kodroix. Tüm hakları saklıdır.</span>
+        <span>&copy; 2026 Kodroix SMP. Tüm hakları saklıdır.</span>
         <span>Resmi Minecraft hizmeti değildir.</span>
       </div>
     </div>
   </footer>
 
-  <!-- IP Kopyalama Betiği -->
+  <!-- KVKK Modal -->
+  <div class="modal-overlay" id="kvkk-modal" onclick="closeOnBackdrop(event, 'kvkk-modal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Gizlilik Politikası ve KVKK Aydınlatma Metni</h3>
+        <button class="modal-close" onclick="closeModal('kvkk-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>1. Veri Sorumlusu ve Kapsam</h4>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, <strong>kodroix.com</strong> web sitesi ve <strong>oyna.kodroix.com</strong> oyun sunucusu kapsamında işlenen veriler platform yönetimi tarafından işlenmektedir.</p>
+
+        <h4>2. İşlenen Kişisel Veriler</h4>
+        <ul>
+          <li><strong>Web Sitesi Ziyaretçileri:</strong> IP adresi, tarayıcı bilgisi, erişim zamanı ve güvenlik kayıtları.</li>
+          <li><strong>Oyun Sunucusu Oyuncuları:</strong> Oyun içi kullanıcı adı, oyuncu UUID bilgisi, bağlantı IP adresi, giriş-çıkış zamanları ve güvenlik amaçlı sohbet/komut günlükleri (loglar).</li>
+        </ul>
+
+        <h4>3. İşleme Amaçları ve Saklama</h4>
+        <p>Veriler yalnızca sunucu bağlantısının sağlanması, oyuncu ilerlemesinin kaydedilmesi, hile ve DDoS saldırılarının önlenmesi ile 5651 sayılı Kanun kapsamındaki yasal yükümlülüklerin yerine getirilmesi amacıyla işlenir. Veriler üçüncü taraflara ticari amaçla aktarılmaz.</p>
+
+        <h4>4. Çerezler (Cookies)</h4>
+        <p>Sitemizde reklam veya takip çerezi kullanılmamaktadır. Yalnızca sitenin çalışması ve güvenliği için zorunlu teknik çerezler kullanılır.</p>
+
+        <h4>5. KVKK Kapsamındaki Haklarınız</h4>
+        <p>KVKK’nın 11. maddesi gereği verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme ve kanuni şartlar çerçevesinde silinmesini isteme haklarına sahipsiniz.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kullanım Koşulları Modal -->
+  <div class="modal-overlay" id="rules-modal" onclick="closeOnBackdrop(event, 'rules-modal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Kullanım Koşulları ve Sunucu Kuralları</h3>
+        <button class="modal-close" onclick="closeModal('rules-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>1. Kapsam</h4>
+        <p><strong>kodroix.com</strong> web sitesini kullanan veya <strong>oyna.kodroix.com</strong> sunucusuna bağlanan tüm kullanıcılar aşağıdaki kuralları kabul etmiş sayılır.</p>
+
+        <h4>2. Yasaklanan Davranışlar</h4>
+        <ul>
+          <li><strong>Hile ve Üçüncü Taraf Yazılımlar:</strong> X-Ray, Fly, KillAura, makro ve haksız avantaj sağlayan mod/istemci kullanımı yasaktır. (OptiFine, Sodium gibi yalnızca FPS artıran modlar serbesttir.)</li>
+          <li><strong>Sistem Güvenliği:</strong> Sunucuya yönelik DDoS, bot saldırısı, oyun açığı (bug/exploit) sömürüsü ve sunucuyu yavaşlatacak sistemler kurmak yasaktır.</li>
+          <li><strong>Topluluk Saygısı:</strong> Hakaret, nefret söylemi, tehdit, kişisel bilgi paylaşımı ve izinsiz reklam yasaktır.</li>
+        </ul>
+
+        <h4>3. Yaptırımlar ve Sorumluluk</h4>
+        <p>Kurallara uymayan kullanıcıların sunucu erişimi uyarılmaksızın geçici veya kalıcı olarak engellenebilir. Oyuncular kendi Minecraft hesaplarının güvenliğinden bizzat sorumludur.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Çerez Bildirim Çubuğu -->
+  <div class="cookie-banner" id="cookie-banner">
+    <p>
+      Bu web sitesi, güvenliği sağlamak ve temel işlevleri sunmak amacıyla yalnızca zorunlu teknik çerezler kullanmaktadır.
+    </p>
+    <button class="cookie-accept" onclick="acceptCookies()">Anladım</button>
+  </div>
+
+  <!-- Betikler -->
   <script>
     function copyServerIP() {
       const ipText = document.getElementById("server-ip").innerText;
@@ -362,6 +577,38 @@
       }).catch(() => {
         btn.innerText = "Seçip Kopyalayın";
       });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function closeOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-overlay.active").forEach(m => m.classList.remove("active"));
+      }
+    });
+
+    // Çerez Bildirimi Kontrolü
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!localStorage.getItem("kodroix_cookie_ack")) {
+        document.getElementById("cookie-banner").classList.add("show");
+      }
+    });
+
+    function acceptCookies() {
+      localStorage.setItem("kodroix_cookie_ack", "true");
+      document.getElementById("cookie-banner").classList.remove("show");
     }
   </script>
 
