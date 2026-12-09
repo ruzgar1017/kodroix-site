@@ -1,0 +1,370 @@
+html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kodroix | Minecraft Sunucusu</title>
+  <style>
+    /* Genel Sıfırlama ve Temel Değişkenler */
+    :root {
+      --bg-main: #0b0e14;
+      --bg-card: #131822;
+      --bg-footer: #080a0f;
+      --border-color: #1f2937;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --link-color: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Üst Menü (Header) */
+    header {
+      border-bottom: 1px solid var(--border-color);
+      background-color: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Ana İçerik Alanı */
+    main {
+      flex: 1;
+      max-width: 1050px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(19, 24, 34, 0.6) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      margin-bottom: 3rem;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    /* IP Kopyalama Kutusu */
+    .ip-box {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+      gap: 1rem;
+    }
+
+    .ip-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .copy-btn {
+      background-color: var(--accent);
+      color: #042f2e;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Bilgilendirme Kartları */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Alt Bilgi (Footer) & Yasal Uyarılar */
+    .kodroix-footer {
+      background-color: var(--bg-footer);
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 2.5rem 1.5rem 1.5rem;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-section h4 {
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-section a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-section a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.25rem;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .ip-box {
+        flex-direction: column;
+        padding: 0.75rem;
+        width: 100%;
+      }
+      .copy-btn {
+        width: 100%;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        KODROIX
+      </a>
+      <nav class="nav-links">
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#kurallar">Kurallar</a>
+        <a href="#yasal">Yasal Bilgi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main>
+    <section class="hero">
+      <span class="version-badge">Java Edition &bull; 1.20.4 - 1.21+</span>
+      <h1>Kodroix Dünyasına Katıl</h1>
+      <p>
+        Arkadaşlarınla birlikte keyifli vakit geçirebileceğin, adil ve lagsız bir hayatta kalma deneyimi seni bekliyor.
+      </p>
+
+      <div class="ip-box">
+        <span class="ip-text" id="server-ip">oyna.kodroix.com</span>
+        <button class="copy-btn" id="copy-button" onclick="copyServerIP()">IP Kopyala</button>
+      </div>
+    </section>
+
+    <section class="grid" id="hakkimizda">
+      <div class="card">
+        <h3>Bilgilendirme Amaçlı</h3>
+        <p>
+          Bu platform yalnızca sunucu bağlantısı, duyurular ve topluluk kuralları hakkında bilgi vermek amacıyla hazırlanmıştır.
+        </p>
+      </div>
+
+      <div class="card" id="kurallar">
+        <h3>Saygılı Topluluk</h3>
+        <p>
+          Hile kullanımı, diğer oyuncuların emeğine zarar verme ve saygısız davranışlar sunucu kuralları gereği yasaktır.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Kesintisiz Altyapı</h3>
+        <p>
+          Yüksek performanslı sunucu donanımı ve DDoS koruması ile günün her saatinde kesintisiz oyun deneyimi sunar.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi ve Yasal Uyarılar -->
+  <footer class="kodroix-footer" id="yasal">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Yasal Uyarı (Disclaimer)</h4>
+        <p>
+          <strong>Kodroix</strong> resmi bir Minecraft ürünü veya hizmeti değildir. Mojang Studios veya Microsoft Corporation tarafından onaylanmamıştır, desteklenmemektedir ve bu kuruluşlarla herhangi bir bağlantısı bulunmamaktadır. "Minecraft", Mojang Synergies AB'nin tescilli ticari markasıdır.
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Gizlilik ve Çerez Bildirimi</h4>
+        <p>
+          Bu web sitesi yalnızca bilgilendirme amacıyla hazırlanmış olup herhangi bir üyelik kaydı veya ticari satış işlemi gerçekleştirmemektedir. Sitemizi ziyaret ettiğinizde, site güvenliğini sağlamak ve kullanıcı deneyimini iyileştirmek amacıyla sunucu günlükleri (IP adresi gibi) ve zorunlu çerezler standart internet protokolleri gereği otomatik olarak işlenebilir.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Kodroix. Tüm hakları saklıdır.</span>
+        <span>Resmi Minecraft hizmeti değildir.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IP Kopyalama Betiği -->
+  <script>
+    function copyServerIP() {
+      const ipText = document.getElementById("server-ip").innerText;
+      const btn = document.getElementById("copy-button");
+
+      navigator.clipboard.writeText(ipText).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = "Kopyalandı!";
+        setTimeout(() => {
+          btn.innerText = originalText;
+        }, 2000);
+      }).catch(() => {
+        btn.innerText = "Seçip Kopyalayın";
+      });
+    }
+  </script>
+
+</body>
+</html>
